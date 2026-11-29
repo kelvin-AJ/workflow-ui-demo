@@ -115,13 +115,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Floating PrimeAgile module tiles — blue/navy icon squares in banner orbit, transparent black icon+label when landed beside the laptop */
 .ftile { position: absolute; top: 0; left: 0; z-index: 4; width: 84px; min-height: 66px; background: transparent; border: 0; border-radius: 0; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; cursor: pointer; font-family: var(--text); color: var(--black); box-shadow: none; transition: background .28s ease, color .28s ease, width .3s ease, min-height .3s ease, padding .3s ease, gap .3s ease; will-change: transform, opacity, filter; }
 .ftile:hover { color: var(--blue); z-index: 8 !important; }
-.ftile i { font-size: 24px; line-height: 1; color: currentColor; display: block; transition: font-size .3s ease, color .28s ease; }
+.ftile svg { width: 34px; height: 34px; display: block; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: width .3s ease, height .3s ease, color .28s ease; }
 .ftile b { font-size: .72rem; font-weight: 600; color: currentColor; line-height: 1.15; max-height: 26px; overflow: hidden; opacity: 1; transition: opacity .28s ease, max-height .28s ease, color .28s ease; }
-.ftile.banner-mode { width: 54px; min-height: 54px; padding: 0; gap: 0; background: var(--blue); color: #ffffff; }
+.ftile.banner-mode { width: 58px; min-height: 58px; padding: 0; gap: 0; background: var(--blue); color: #ffffff; }
 .ftile.banner-mode:hover { background: var(--navy); color: #ffffff; }
 .ftile.navy.banner-mode { background: var(--navy); }
 .ftile.navy.banner-mode:hover { background: var(--blue); }
-.ftile.banner-mode i { font-size: 22px; }
+.ftile.banner-mode svg { width: 34px; height: 34px; }
 .ftile.banner-mode b { opacity: 0; max-height: 0; pointer-events: none; }
 @media (max-width: 1080px), (max-height: 680px) {
   .ftile { display: none; }
@@ -466,37 +466,100 @@ footer .base-row { margin-top: 34px; padding-top: 18px; border-top: 1px solid #2
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
 
-        <!-- Floating PrimeAgile module tiles (frame the initial banner, then glide to flank the laptop on scroll) -->
-        <button type="button" class="ftile l1" data-jump="CRM">
-          <i class="ph-duotone ph-users-three" aria-hidden="true"></i>
+        <!-- Floating PrimeAgile module tiles (descriptive inline mini-scene SVGs) -->
+        <button type="button" class="ftile l1" data-jump="CRM" aria-label="CRM">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="6" width="30" height="24" fill="currentColor" fill-opacity=".14"/>
+            <circle cx="12" cy="15" r="3.5"/>
+            <path d="M7.5 24.5c.8-2.8 2.4-4 4.5-4s3.7 1.2 4.5 4"/>
+            <line x1="20" y1="13" x2="29" y2="13"/>
+            <line x1="20" y1="18" x2="27" y2="18"/>
+            <circle cx="22" cy="23.5" r="1.5" fill="currentColor"/>
+            <line x1="26" y1="23.5" x2="29" y2="23.5"/>
+          </svg>
           <b>CRM</b>
         </button>
-        <button type="button" class="ftile navy l2" data-jump="Productivity">
-          <i class="ph-duotone ph-kanban" aria-hidden="true"></i>
+        <button type="button" class="ftile navy l2" data-jump="Productivity" aria-label="Work Orders">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="3" y="5" width="8" height="26" fill="currentColor" fill-opacity=".14"/>
+            <rect x="14" y="5" width="8" height="20" fill="currentColor" fill-opacity=".14"/>
+            <rect x="25" y="5" width="8" height="14" fill="currentColor" fill-opacity=".14"/>
+            <line x1="5.5" y1="10" x2="8.5" y2="10"/>
+            <line x1="5.5" y1="15" x2="8.5" y2="15"/>
+            <line x1="16.5" y1="10" x2="19.5" y2="10"/>
+            <path d="M27 12.5l1.6 1.6 2.6-3"/>
+          </svg>
           <b>Work Orders</b>
         </button>
-        <button type="button" class="ftile l3" data-jump="Communication">
-          <i class="ph-duotone ph-phone-call" aria-hidden="true"></i>
+        <button type="button" class="ftile l3" data-jump="Communication" aria-label="Phone">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M8.5 7.5h4.2l1.6 4.4-2.3 1.7a11.5 11.5 0 0 0 5.4 5.4l1.7-2.3 4.4 1.6v4.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 6.5 9.7a2 2 0 0 1 2-2.2Z" fill="currentColor" fill-opacity=".16"/>
+            <path d="M21 11.5c1.4-2.6 2.8 2.6 4.2 0s2.8 2.6 4.2 0"/>
+            <line x1="21.5" y1="16.5" x2="30" y2="16.5"/>
+          </svg>
           <b>Phone</b>
         </button>
-        <button type="button" class="ftile navy l4" data-jump="Campaign">
-          <i class="ph-duotone ph-megaphone" aria-hidden="true"></i>
+        <button type="button" class="ftile navy l4" data-jump="Campaign" aria-label="Campaigns">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="4" y="7" width="14" height="10" fill="currentColor" fill-opacity=".16"/>
+            <path d="M4 8l7 5 7-5"/>
+            <path d="M18 12h6v10h4"/>
+            <circle cx="30" cy="12" r="2.2"/>
+            <circle cx="30" cy="22" r="2.2" fill="currentColor" fill-opacity=".25"/>
+            <circle cx="11" cy="27" r="2.2"/>
+            <path d="M11 17v7.8"/>
+          </svg>
           <b>Campaigns</b>
         </button>
-        <button type="button" class="ftile navy r1" data-jump="Payment">
-          <i class="ph-duotone ph-credit-card" aria-hidden="true"></i>
+        <button type="button" class="ftile navy r1" data-jump="Payment" aria-label="Payments">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M7 5h17v16H7z" fill="currentColor" fill-opacity=".14"/>
+            <path d="M7 5h17v11M7 5v24h11"/>
+            <line x1="10.5" y1="10.5" x2="20.5" y2="10.5"/>
+            <line x1="10.5" y1="15" x2="18.5" y2="15"/>
+            <line x1="10.5" y1="19.5" x2="15.5" y2="19.5"/>
+            <circle cx="25.5" cy="24.5" r="6" fill="currentColor" fill-opacity=".2"/>
+            <path d="M22.8 24.5l1.9 1.9 3.6-3.8"/>
+          </svg>
           <b>Payments</b>
         </button>
-        <button type="button" class="ftile r2" data-jump="Page">
-          <i class="ph-duotone ph-layout" aria-hidden="true"></i>
+        <button type="button" class="ftile r2" data-jump="Page" aria-label="Page Builder">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="5" y="6" width="26" height="24" fill="currentColor" fill-opacity=".12"/>
+            <line x1="5" y1="12" x2="31" y2="12"/>
+            <rect x="8.5" y="15.5" width="9" height="11" fill="currentColor" fill-opacity=".18"/>
+            <line x1="20.5" y1="17" x2="27.5" y2="17"/>
+            <line x1="20.5" y1="21" x2="26.5" y2="21"/>
+            <line x1="20.5" y1="25" x2="25" y2="25"/>
+            <rect x="3" y="4" width="3.5" height="3.5" fill="currentColor"/>
+            <rect x="29.5" y="4" width="3.5" height="3.5" fill="currentColor"/>
+            <rect x="3" y="28.5" width="3.5" height="3.5" fill="currentColor"/>
+            <rect x="29.5" y="28.5" width="3.5" height="3.5" fill="currentColor"/>
+          </svg>
           <b>Page Builder</b>
         </button>
-        <button type="button" class="ftile navy r3" data-jump="Workflow">
-          <i class="ph-duotone ph-git-branch" aria-hidden="true"></i>
+        <button type="button" class="ftile navy r3" data-jump="Workflow" aria-label="Workflow">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="4" y="6" width="10" height="8" fill="currentColor" fill-opacity=".16"/>
+            <rect x="13" y="15" width="10" height="8" fill="currentColor" fill-opacity=".16"/>
+            <rect x="22" y="24" width="10" height="7" fill="currentColor" fill-opacity=".22"/>
+            <path d="M14 10h4v5"/>
+            <path d="M23 19h4v5"/>
+            <path d="M25.5 27.5l1.3 1.3 2.4-2.4"/>
+          </svg>
           <b>Workflow</b>
         </button>
-        <button type="button" class="ftile r4" data-jump="CMS">
-          <i class="ph-duotone ph-browsers" aria-hidden="true"></i>
+        <button type="button" class="ftile r4" data-jump="CMS" aria-label="Client Portals">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="4" y="6" width="24" height="19" fill="currentColor" fill-opacity=".14"/>
+            <line x1="4" y1="11.5" x2="28" y2="11.5"/>
+            <circle cx="7.5" cy="8.8" r=".8" fill="currentColor"/>
+            <circle cx="10.5" cy="8.8" r=".8" fill="currentColor"/>
+            <line x1="8" y1="16" x2="17" y2="16"/>
+            <line x1="8" y1="20" x2="15" y2="20"/>
+            <rect x="20" y="21" width="11" height="9" fill="currentColor" fill-opacity=".24"/>
+            <path d="M22.8 21v-2.2a2.7 2.7 0 0 1 5.4 0V21"/>
+          </svg>
           <b>Client Portals</b>
         </button>
 
@@ -1277,8 +1340,8 @@ document.getElementById("demo-form").addEventListener("submit", function (e) {
         var theta = (i / ftiles.length) * Math.PI * 2 - Math.PI * 0.75 + orbitAngle;
         var z = Math.sin(theta); /* -1 = far behind text, +1 = near in front */
         var depth = (z + 1) * 0.5;
-        var cardW = inBanner ? 54 : 78;
-        var cardH = inBanner ? 54 : 66;
+        var cardW = inBanner ? 58 : 84;
+        var cardH = inBanner ? 58 : 66;
         var ex = Math.cos(theta) * rx;
         var ey = z * ry;
         var ox = cx + (ex * cosT - ey * sinT) - cardW / 2;
